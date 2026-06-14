@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Radley:ital@0;1&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Carlito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Radley', Georgia, serif;
+    --color-mesuaka-green: #177f4f;
+    --color-mesuaka-cream: #faf2e2;
+    --color-mesuaka-nude: #e0d8c9;
+    --color-mesuaka-ink: #111111;
+}
