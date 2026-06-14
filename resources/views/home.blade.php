@@ -56,6 +56,39 @@
                 <img class="h-12 w-12 rounded-full border border-mesuaka-green/20 bg-mesuaka-cream object-contain" src="{{ $logo }}" alt="Mesuaka logo">
                 <span class="font-serif text-2xl font-bold tracking-wide text-mesuaka-green">{{ $setting->brand_name }}</span>
             </a>
+            <details class="relative lg:hidden">
+                <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full bg-mesuaka-green px-4 py-2 text-sm font-semibold text-mesuaka-cream">
+                    <x-icon name="menu" class="h-4 w-4" />
+                    Menu
+                </summary>
+                <div class="absolute right-0 top-full z-50 mt-3 max-h-[75vh] w-[min(88vw,340px)] overflow-auto rounded-lg border border-mesuaka-green/15 bg-mesuaka-cream p-4 text-mesuaka-green shadow-2xl">
+                    <nav class="grid gap-2 text-sm font-semibold">
+                        <a class="rounded-md px-3 py-2 hover:bg-white" href="#about">About</a>
+                        <details class="rounded-md">
+                            <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 hover:bg-white">
+                                Packages
+                                <x-icon name="chevron-down" class="h-4 w-4" />
+                            </summary>
+                            <div class="mt-2 grid gap-2 border-l border-mesuaka-green/15 pl-3">
+                                @foreach($menusByCategory as $category => $items)
+                                    <p class="mt-2 text-xs uppercase tracking-[0.16em] text-mesuaka-green/60">{{ $category }}</p>
+                                    @foreach($items->take(4) as $item)
+                                        <a class="rounded-md px-3 py-2 text-mesuaka-ink/75 hover:bg-white" href="#packages">{{ $item->name }}</a>
+                                    @endforeach
+                                @endforeach
+                            </div>
+                        </details>
+                        <a class="rounded-md px-3 py-2 hover:bg-white" href="#products">Bar & Kitchen</a>
+                        <a class="rounded-md px-3 py-2 hover:bg-white" href="#events">Events</a>
+                        <a class="rounded-md px-3 py-2 hover:bg-white" href="#gallery">Gallery</a>
+                        <a class="rounded-md px-3 py-2 hover:bg-white" href="#contact">Contact</a>
+                        <a class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-mesuaka-green px-4 py-3 text-mesuaka-cream" href="{{ $whatsappUrl }}">
+                            <x-icon name="external-link" class="h-4 w-4" />
+                            Booking WhatsApp
+                        </a>
+                    </nav>
+                </div>
+            </details>
             <div class="hidden items-center gap-6 text-sm font-semibold text-mesuaka-green/80 lg:flex">
                 <a href="#about" class="hover:text-mesuaka-green">About</a>
                 <div class="group relative">
@@ -84,7 +117,7 @@
                         </div>
                         <div class="mt-4 flex items-center justify-between rounded-lg bg-mesuaka-green px-4 py-3 text-mesuaka-cream">
                             <span class="text-sm">Dropdown ini mengikuti package/service yang kamu tambah di CMS.</span>
-                            <a href="{{ route('login') }}#packages" class="inline-flex items-center gap-2 rounded-full bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green">
+                            <a href="{{ route('dashboard.index', ['tab' => 'packages']) }}" class="inline-flex items-center gap-2 rounded-full bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green">
                                 <x-icon name="external-link" class="h-4 w-4" />
                                 Custom Package
                             </a>
@@ -265,7 +298,7 @@
                         <p class="text-sm font-bold uppercase tracking-[0.25em] text-mesuaka-green">Testimonials</p>
                         <h2 class="mt-3 font-serif text-4xl font-bold text-mesuaka-green">Client stories that feel like celebration.</h2>
                     </div>
-                    <a href="{{ route('login') }}#testimonials" class="inline-flex items-center gap-2 rounded-full border border-mesuaka-green/20 bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green">
+                    <a href="{{ route('dashboard.index', ['tab' => 'testimonials']) }}" class="inline-flex items-center gap-2 rounded-full border border-mesuaka-green/20 bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green">
                         <x-icon name="external-link" class="h-4 w-4" />
                         Manage in CMS
                     </a>

@@ -82,4 +82,20 @@ class ExampleTest extends TestCase
             ->assertSee('Brand Content')
             ->assertSee('Contact Leads');
     }
+
+    public function test_dashboard_tab_query_renders_requested_panel(): void
+    {
+        $user = User::create([
+            'name' => 'Demo Admin',
+            'email' => 'tabs@mesuaka.test',
+            'password' => Hash::make('password'),
+        ]);
+
+        $this->actingAs($user)
+            ->get('/dashboard?tab=packages')
+            ->assertOk()
+            ->assertSee('Package List')
+            ->assertSee('Add Package')
+            ->assertDontSee('window.location.hash');
+    }
 }

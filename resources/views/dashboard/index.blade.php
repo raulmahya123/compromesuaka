@@ -11,6 +11,18 @@
         $darkButton = 'inline-flex items-center justify-center gap-2 rounded-lg bg-mesuaka-green px-4 py-3 text-sm font-semibold text-mesuaka-cream transition hover:bg-mesuaka-ink';
         $softButton = 'inline-flex items-center justify-center gap-2 rounded-lg border border-mesuaka-green/20 bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green transition hover:border-mesuaka-green';
         $dangerButton = 'rounded-md px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50';
+        $tabs = [
+            'overview' => ['label' => 'Overview', 'icon' => 'layout'],
+            'content' => ['label' => 'Brand Content', 'icon' => 'file-text'],
+            'packages' => ['label' => 'Packages', 'icon' => 'package'],
+            'events' => ['label' => 'Events', 'icon' => 'calendar'],
+            'gallery' => ['label' => 'Gallery', 'icon' => 'image'],
+            'testimonials' => ['label' => 'Testimonials', 'icon' => 'sparkles'],
+            'newsletter' => ['label' => 'Newsletter', 'icon' => 'mail'],
+            'leads' => ['label' => 'Leads', 'icon' => 'users'],
+        ];
+        $activeTab = request('tab', 'overview');
+        $activeTab = array_key_exists($activeTab, $tabs) ? $activeTab : 'overview';
     @endphp
 
     <div class="min-h-screen bg-mesuaka-cream text-mesuaka-ink" data-dashboard-shell>
@@ -30,38 +42,12 @@
             </div>
 
             <nav class="flex-1 space-y-1 px-4 py-5 text-sm">
-                <button type="button" data-dashboard-tab="overview" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="layout" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Overview</span>
-                </button>
-                <button type="button" data-dashboard-tab="content" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="file-text" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Brand Content</span>
-                </button>
-                <button type="button" data-dashboard-tab="packages" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="package" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Packages</span>
-                </button>
-                <button type="button" data-dashboard-tab="events" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="calendar" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Events</span>
-                </button>
-                <button type="button" data-dashboard-tab="gallery" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="image" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Gallery</span>
-                </button>
-                <button type="button" data-dashboard-tab="testimonials" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="sparkles" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Testimonials</span>
-                </button>
-                <button type="button" data-dashboard-tab="newsletter" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="mail" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Newsletter</span>
-                </button>
-                <button type="button" data-dashboard-tab="leads" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon name="users" class="h-5 w-5" /></span>
-                    <span data-sidebar-label>Leads</span>
-                </button>
+                @foreach($tabs as $tabKey => $tab)
+                    <a href="{{ route('dashboard.index', ['tab' => $tabKey]) }}" class="dashboard-nav flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left {{ $activeTab === $tabKey ? 'bg-mesuaka-cream text-mesuaka-green' : 'text-mesuaka-cream/75 hover:bg-mesuaka-cream/10 hover:text-mesuaka-cream' }}">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mesuaka-cream/10"><x-icon :name="$tab['icon']" class="h-5 w-5" /></span>
+                        <span data-sidebar-label>{{ $tab['label'] }}</span>
+                    </a>
+                @endforeach
             </nav>
 
             <div class="space-y-2 border-t border-mesuaka-cream/15 p-4">
@@ -74,10 +60,10 @@
                 <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
                     <div class="flex items-center gap-3">
                         <button type="button" class="{{ $softButton }} lg:hidden" data-sidebar-open>Menu</button>
-                        <button type="button" class="{{ $softButton }} hidden lg:inline-flex" data-sidebar-collapse>Toggle Nav</button>
+                        <button type="button" class="hidden items-center justify-center gap-2 rounded-lg border border-mesuaka-green/20 bg-mesuaka-cream px-4 py-2 text-sm font-semibold text-mesuaka-green transition hover:border-mesuaka-green lg:inline-flex" data-sidebar-collapse>Toggle Nav</button>
                         <div>
                             <p class="text-xs uppercase tracking-[0.24em] text-mesuaka-green/70">Dashboard</p>
-                            <h2 class="mt-1 font-serif text-3xl font-bold text-mesuaka-green" data-dashboard-title>Overview</h2>
+                            <h2 class="mt-1 font-serif text-3xl font-bold text-mesuaka-green" data-dashboard-title>{{ $tabs[$activeTab]['label'] }}</h2>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
@@ -99,7 +85,7 @@
                     <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">{{ $errors->first() }}</div>
                 @endif
 
-                <section data-dashboard-panel="overview">
+                <section data-dashboard-panel="overview" class="{{ $activeTab === 'overview' ? '' : 'hidden' }}">
                     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                         @foreach($stats as $label => $value)
                             @php($meta = $statMeta[$label] ?? ['label' => ucfirst($label), 'hint' => 'CMS data', 'tone' => 'bg-mesuaka-nude text-mesuaka-green', 'icon' => 'sparkles'])
@@ -151,7 +137,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="content" class="hidden">
+                <section data-dashboard-panel="content" class="{{ $activeTab === 'content' ? '' : 'hidden' }}">
                     <form method="POST" action="{{ route('dashboard.settings.update') }}" class="rounded-lg border border-mesuaka-green/15 bg-white shadow-sm">
                         @csrf
                         @method('PUT')
@@ -176,7 +162,7 @@
                     </form>
                 </section>
 
-                <section data-dashboard-panel="packages" class="hidden">
+                <section data-dashboard-panel="packages" class="{{ $activeTab === 'packages' ? '' : 'hidden' }}">
                     <div class="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
                         <form method="POST" action="{{ route('dashboard.menu.store') }}" class="rounded-lg border border-mesuaka-green/15 bg-white p-5 shadow-sm">
                             @csrf
@@ -212,7 +198,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="events" class="hidden">
+                <section data-dashboard-panel="events" class="{{ $activeTab === 'events' ? '' : 'hidden' }}">
                     <div class="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
                         <form method="POST" action="{{ route('dashboard.events.store') }}" class="rounded-lg border border-mesuaka-green/15 bg-white p-5 shadow-sm">
                             @csrf
@@ -247,7 +233,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="gallery" class="hidden">
+                <section data-dashboard-panel="gallery" class="{{ $activeTab === 'gallery' ? '' : 'hidden' }}">
                     <div class="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
                         <form method="POST" action="{{ route('dashboard.gallery.store') }}" class="rounded-lg border border-mesuaka-green/15 bg-white p-5 shadow-sm">
                             @csrf
@@ -280,7 +266,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="testimonials" class="hidden">
+                <section data-dashboard-panel="testimonials" class="{{ $activeTab === 'testimonials' ? '' : 'hidden' }}">
                     <div class="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
                         <form method="POST" action="{{ route('dashboard.testimonials.store') }}" class="rounded-lg border border-mesuaka-green/15 bg-white p-5 shadow-sm">
                             @csrf
@@ -328,7 +314,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="newsletter" class="hidden">
+                <section data-dashboard-panel="newsletter" class="{{ $activeTab === 'newsletter' ? '' : 'hidden' }}">
                     <div class="rounded-lg border border-mesuaka-green/15 bg-white shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-mesuaka-green/10 p-5">
                             <div>
@@ -358,7 +344,7 @@
                     </div>
                 </section>
 
-                <section data-dashboard-panel="leads" class="hidden">
+                <section data-dashboard-panel="leads" class="{{ $activeTab === 'leads' ? '' : 'hidden' }}">
                     <div class="rounded-lg border border-mesuaka-green/15 bg-white shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-mesuaka-green/10 p-5">
                             <div>
